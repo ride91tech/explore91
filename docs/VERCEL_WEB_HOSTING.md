@@ -1,9 +1,10 @@
 # Hosting the web app on Vercel at explore91.com
 
-**Status:** deployed and live at **https://explore91.vercel.app**, under the
-Vercel team `tech91`, project `explore91`. Everything works except the custom
-domain: one DNS record at GoDaddy is the only remaining step, and it is yours
-to throw because it takes the current site down (see §6).
+**Status:** live at **https://explore91.com** (and
+https://explore91.vercel.app), under the Vercel team `tech91`, project
+`explore91`. The apex A record points at Vercel, `www` redirects to the apex,
+and both backend settings in §4.3 are applied. §4.2–§4.4 are kept as the
+record of how it was done.
 
 ---
 
@@ -148,8 +149,8 @@ gcloud run services update explore91-api --project explore91 \
   --region asia-south1 --flags-file=allowed-origins.yaml
 ```
 
-This also closes a standing item: `ALLOWED_ORIGINS` is currently unset, so CORS
-is open to every origin and the service logs a warning about it on each boot.
+Applied. Before it was set, CORS was open to every origin and the service
+logged a warning about it on each boot.
 
 ### 4.4 Rebuild the APK afterwards
 
