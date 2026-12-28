@@ -23,7 +23,7 @@
         "backgroundColor": "#0B1F12"
       },
       "package": "com.explore91.app",
-      "versionCode": 2,
+      "versionCode": 3,
       "intentFilters": [
         {
           "action": "VIEW",
@@ -38,6 +38,11 @@
               "scheme": "https",
               "host": "explore91.com",
               "pathPrefix": "/city"
+            },
+            {
+              "scheme": "https",
+              "host": "explore91.com",
+              "pathPrefix": "/reel"
             }
           ],
           "category": [
