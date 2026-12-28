@@ -1,5 +1,13 @@
 # Explore91 — November public launch plan
 
+> **Superseded — the 24 November date passed without a launch.** Kept for its
+> reasoning (city scope, the go/no-go list in §6). Status against §6 as of
+> 2026-12-28: sign-in is phone-by-WhatsApp through Kapso, not SMS, so DLT is
+> no longer on the path; `ALLOWED_ORIGINS` is set and `eas.json` points at
+> Cloud Run; a real phone sign-in has not yet been done in production,
+> `DEV_AUTH_ENABLED` is still on, and nothing is on a Play track. Play's
+> 12-tester, 14-day closed test now sits in front of any public release.
+
 **Written 2026-10-25.** Target launch **Tuesday 24 November**, go/no-go
 **Monday 17 November**. That leaves four working weeks and one week of slack,
 and the slack is not padding — one dependency on the critical path is
