@@ -6,22 +6,15 @@ import { colors, fonts, spacing, type as tType } from "@/src/theme";
 import { PageHeader, KPI, Card, Btn, Loading } from "@/src/components/admin/ui";
 import { useAsyncAction } from "@/src/components/admin/feedback";
 
+// /admin/stats also returns booking and revenue totals. Explore91 doesn't
+// take bookings, so the console leaves them out.
 type Stats = {
   users: number;
   businesses: number;
   pending_businesses: number;
-  bookings: number;
-  cancelled_bookings: number;
   reviews: number;
-  gross_revenue_inr: number;
-  platform_fees_inr: number;
-  confirmed_revenue_inr: number;
-  estimated_revenue_inr: number;
-  bookings_without_amount: number;
   by_city: { city: string; count: number }[];
 };
-
-const inr = (n: number) => `₹${(n ?? 0).toLocaleString("en-IN")}`;
 
 export default function Overview() {
   const router = useRouter();
@@ -44,7 +37,6 @@ export default function Overview() {
   if (loading) return <Loading label="Loading platform stats…" />;
 
   const pending = stats?.pending_businesses ?? 0;
-  const estimated = stats?.estimated_revenue_inr ?? 0;
 
   return (
     <View>
@@ -79,47 +71,8 @@ export default function Overview() {
             hint={pending > 0 ? `${pending} awaiting review →` : "All reviewed"}
           />
         </Pressable>
-        <KPI
-          label="Bookings"
-          value={stats?.bookings ?? 0}
-          hint={
-            (stats?.cancelled_bookings ?? 0) > 0
-              ? `${stats?.cancelled_bookings} cancelled (excluded)`
-              : undefined
-          }
-        />
         <KPI label="Reviews" value={stats?.reviews ?? 0} />
       </View>
-
-      <View style={[styles.kpiRow, { marginTop: 24 }]}>
-        <KPI
-          label="Gross booking value"
-          value={inr(stats?.gross_revenue_inr ?? 0)}
-          hint="Excludes cancelled bookings"
-        />
-        <KPI
-          label="Confirmed revenue"
-          value={inr(stats?.confirmed_revenue_inr ?? 0)}
-          hint="From priced services & menu items"
-        />
-        <KPI
-          label="Platform fees (5%)"
-          value={inr(stats?.platform_fees_inr ?? 0)}
-          hint="Deposit to ops account weekly"
-        />
-      </View>
-
-      {estimated > 0 ? (
-        <Card style={{ marginTop: 16, backgroundColor: colors.surfaceSecondary }}>
-          <Text style={styles.noticeTitle}>
-            {inr(estimated)} of the above is estimated, not booked
-          </Text>
-          <Text style={styles.noticeBody}>
-            Reservations without a priced line item (e.g. a plain table booking) are valued
-            from the venue&apos;s price band. Treat the confirmed figure as the reliable one.
-          </Text>
-        </Card>
-      ) : null}
 
       <Card style={{ marginTop: 24 }}>
         <Text style={styles.section}>Business inventory by city</Text>
@@ -154,6 +107,4 @@ const styles = StyleSheet.create({
   barTrack: { height: 8, borderRadius: 4, backgroundColor: colors.surfaceSecondary, overflow: "hidden" },
   barFill: { height: 8, backgroundColor: colors.brandPrimary, borderRadius: 4 },
 
-  noticeTitle: { fontSize: tType.base, fontFamily: fonts.display, color: colors.onSurface },
-  noticeBody: { fontSize: tType.sm, color: colors.onSurfaceTertiary, marginTop: 6, lineHeight: 20 },
 });

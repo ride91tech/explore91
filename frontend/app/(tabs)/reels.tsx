@@ -470,8 +470,7 @@ function ReelItem({
       </View>
 
       {/* The call to action depends on what this is a reel of: you get
-          directions to a beach, view a restaurant, book a stay. A blanket
-          "Book" was wrong for a product that only books stays and deals. */}
+          directions to a beach, view a restaurant or a stay. */}
       {reel.business_id ? (
         (() => {
           const cta = reelCta(reel.business_category);
@@ -479,9 +478,9 @@ function ReelItem({
             <Pressable
               testID={`reel-cta-${reel.reel_id}`}
               onPress={cta.kind === "directions" ? onDirections : onOpenBusiness}
-              style={[reelStyles.bookBtn, { bottom: insets.bottom + 100 }]}
+              style={[reelStyles.ctaBtn, { bottom: insets.bottom + 100 }]}
             >
-              <Text style={reelStyles.bookText}>{cta.label}</Text>
+              <Text style={reelStyles.ctaText}>{cta.label}</Text>
               <Ionicons name={cta.icon} size={14} color={colors.onSurface} />
             </Pressable>
           );
@@ -634,7 +633,7 @@ const reelStyles = StyleSheet.create({
   },
   bizChipText: { color: "#FFF", fontSize: 12, fontFamily: fonts.bodyBold, flexShrink: 1 },
 
-  bookBtn: {
+  ctaBtn: {
     position: "absolute",
     right: spacing.lg,
     flexDirection: "row",
@@ -645,5 +644,5 @@ const reelStyles = StyleSheet.create({
     borderRadius: 999,
     backgroundColor: "#FFF",
   },
-  bookText: { color: colors.onSurface, fontSize: 14, fontFamily: fonts.bodyBold },
+  ctaText: { color: colors.onSurface, fontSize: 14, fontFamily: fonts.bodyBold },
 });

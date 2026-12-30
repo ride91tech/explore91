@@ -19,9 +19,7 @@ import { colors, fonts, radius, spacing, type as tType } from "@/src/theme";
 const NAV = [
   { key: "index", label: "Overview", icon: "grid-outline" as const, href: "/owner" },
   { key: "businesses", label: "Businesses", icon: "storefront-outline" as const, href: "/owner/businesses" },
-  { key: "bookings", label: "Bookings", icon: "calendar-outline" as const, href: "/owner/bookings" },
   { key: "staff", label: "Staff", icon: "people-outline" as const, href: "/owner/staff" },
-  { key: "analytics", label: "Analytics", icon: "stats-chart-outline" as const, href: "/owner/analytics" },
   { key: "new-business", label: "Add business", icon: "add-circle-outline" as const, href: "/owner/new-business" },
 ];
 
@@ -143,10 +141,10 @@ export default function OwnerLayout() {
           </View>
           <Text style={styles.enableTitle}>Set up your business account</Text>
           <Text style={styles.enableSub}>
-            List your business, take bookings, and manage your team from anywhere on Explore91.
+            List your business on Explore91 so travellers can find it, and manage your team from anywhere.
           </Text>
           <View style={styles.bulletRow}>
-            {["Publish unlimited listings", "See every booking in real time", "Track revenue, staff & analytics"].map((t) => (
+            {["Publish unlimited listings", "See ratings and reviews", "Manage your staff"].map((t) => (
               <View key={t} style={styles.bullet}>
                 <Ionicons name="checkmark-circle" size={18} color={colors.brandPrimary} />
                 <Text style={styles.bulletText}>{t}</Text>

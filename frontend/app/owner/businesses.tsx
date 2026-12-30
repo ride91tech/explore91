@@ -94,7 +94,7 @@ export default function OwnerBusinesses() {
         <View style={styles.empty}>
           <Ionicons name="storefront-outline" size={40} color={colors.borderStrong} />
           <Text style={styles.emptyTitle}>No businesses yet</Text>
-          <Text style={styles.emptySub}>Add your first listing to start receiving bookings.</Text>
+          <Text style={styles.emptySub}>Add your first listing so travellers can find you.</Text>
           <Pressable
             onPress={() => router.push("/owner/new-business")}
             style={[styles.primaryBtn, { marginTop: spacing.md }]}

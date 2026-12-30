@@ -9,7 +9,7 @@ import {
 } from "@/src/components/admin/ui";
 import { useAsyncAction } from "@/src/components/admin/feedback";
 
-type EntityType = "user" | "business" | "booking" | "review" | "reel";
+type EntityType = "user" | "business" | "review" | "reel";
 type Flag = {
   flag_id: string;
   entity_type: EntityType;
@@ -19,7 +19,7 @@ type Flag = {
   created_at: string;
 };
 
-const TYPES: EntityType[] = ["user", "business", "booking", "review", "reel"];
+const TYPES: EntityType[] = ["user", "business", "review", "reel"];
 const PAGE = 25;
 
 export default function Flags() {

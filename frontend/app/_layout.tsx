@@ -35,8 +35,6 @@ function AuthGate() {
     // account. Admin and owner keep their own gates.
     const needsAccount =
       (first === "(tabs)" && (second === "trips" || second === "profile")) ||
-      first === "bookings" ||
-      first === "book" ||
       first === "support";
 
     if (!user && needsAccount) router.replace("/login");
@@ -54,14 +52,12 @@ function AuthGate() {
       <Stack.Screen name="login" />
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="business/[id]" options={{ presentation: "card", animation: "slide_from_right" }} />
-      <Stack.Screen name="book/[id]" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
       <Stack.Screen name="city" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
       <Stack.Screen name="ai/index" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
       <Stack.Screen name="ai/itinerary" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
       <Stack.Screen name="owner" options={{ headerShown: false }} />
       <Stack.Screen name="admin" options={{ headerShown: false }} />
       <Stack.Screen name="support" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
-      <Stack.Screen name="bookings" options={{ animation: "slide_from_right" }} />
     </Stack>
   );
 }

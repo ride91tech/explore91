@@ -14,11 +14,6 @@ import { colors, fonts, radius, spacing, type as tType } from "@/src/theme";
 
 const CITIES = ["Goa", "Ahmedabad", "Pune"];
 const PRICES = ["$", "$$", "$$$", "$$$$"];
-const BOOKING_TYPES: { key: string; label: string; hint: string }[] = [
-  { key: "reservation", label: "Reservation", hint: "Table, room or slot booking with a specific time" },
-  { key: "appointment", label: "Appointment", hint: "1:1 service booking (spa, doctor, salon)" },
-  { key: "instant", label: "Instant", hint: "No time slot — book & confirm right away" },
-];
 
 export default function NewBusiness() {
   const router = useRouter();
@@ -29,7 +24,6 @@ export default function NewBusiness() {
   const [address, setAddress] = useState("");
   const [desc, setDesc] = useState("");
   const [price, setPrice] = useState("$$");
-  const [btype, setBtype] = useState("reservation");
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
@@ -51,7 +45,6 @@ export default function NewBusiness() {
           address: address.trim() || `${city}, India`,
           description: desc.trim(),
           price_range: price,
-          booking_type: btype,
           tags: [],
         }),
       });
@@ -189,30 +182,6 @@ export default function NewBusiness() {
           </View>
         </FormField>
 
-        <FormField label="Booking type">
-          <View style={{ gap: 8 }}>
-            {BOOKING_TYPES.map((t) => {
-              const active = btype === t.key;
-              return (
-                <Pressable
-                  key={t.key}
-                  testID={`nb-btype-${t.key}`}
-                  onPress={() => setBtype(t.key)}
-                  style={[styles.btypeCard, active && styles.btypeCardActive]}
-                >
-                  <View style={[styles.btypeRadio, active && styles.btypeRadioActive]}>
-                    {active ? <View style={styles.btypeDot} /> : null}
-                  </View>
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.btypeLabel}>{t.label}</Text>
-                    <Text style={styles.btypeHint}>{t.hint}</Text>
-                  </View>
-                </Pressable>
-              );
-            })}
-          </View>
-        </FormField>
-
         <Pressable
           testID="nb-submit"
           disabled={submitting || !name.trim() || !cat}
@@ -284,30 +253,6 @@ const styles = StyleSheet.create({
   chipText: { fontSize: tType.sm, fontFamily: fonts.bodySemi, color: colors.onSurface },
   chipTextActive: { color: "#FFF" },
 
-  btypeCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing.md,
-    padding: spacing.md,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-  },
-  btypeCardActive: { borderColor: colors.brandPrimary, backgroundColor: colors.surfaceSecondary },
-  btypeRadio: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    borderWidth: 2,
-    borderColor: colors.borderStrong,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  btypeRadioActive: { borderColor: colors.brandPrimary },
-  btypeDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.brandPrimary },
-  btypeLabel: { fontSize: tType.base, fontFamily: fonts.bodyBold, color: colors.onSurface },
-  btypeHint: { fontSize: tType.sm, color: colors.onSurfaceTertiary, marginTop: 2 },
 
   primaryBtn: {
     marginTop: spacing.md,

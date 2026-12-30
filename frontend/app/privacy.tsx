@@ -70,7 +70,7 @@ export default function Privacy() {
           <Item>The city you choose to browse.</Item>
           <Item>
             Things you do in the app: places you save, reels you like, cities you
-            mark as visited, bookings you make and reviews you write.
+            mark as visited and reviews you write.
           </Item>
           <Item>
             A confirmation that you are 18 or older, asked once when you sign up.
@@ -122,7 +122,8 @@ export default function Privacy() {
             <Text style={styles.strong}>Erasure.</Text> Delete your account from
             Profile. It is immediate and cannot be undone. Your account, sessions,
             saved places, likes, visits and support tickets are deleted outright.
-            Reviews and bookings stay with the business but stop being linked to
+            Reviews, and any bookings made before Explore91 stopped taking them,
+            stay with the business but stop being linked to
             you: your name is removed and the record is re-keyed so it cannot be
             traced back. Business listings you administer become unclaimed rather
             than being deleted.

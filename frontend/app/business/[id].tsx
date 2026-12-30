@@ -10,6 +10,7 @@ import {
   ActivityIndicator,
   Dimensions,
   KeyboardAvoidingView,
+  Linking,
   Platform,
 } from "react-native";
 import { Image } from "expo-image";
@@ -25,6 +26,7 @@ import { placeUrl } from "@/src/links";
 import { useShare } from "@/src/components/ShareHost";
 import { colors, fonts, radius, spacing, type as tType } from "@/src/theme";
 import { ratingText } from "@/src/rating";
+import { mapsUrl } from "@/src/reelCta";
 
 type ReviewT = {
   review_id: string;
@@ -174,7 +176,7 @@ export default function BusinessDetail() {
 
   // A delisted or pending place (is_approved false) is gone for everyone
   // but its owner and admins, who still need to preview a pending listing.
-  // It used to open like any other place, with Book and Save, from an old
+  // It used to open like any other place, with Save and reviews, from an old
   // link or someone's Saved list. Ownership needs a real match: comparing
   // the ids alone let a signed-out visitor through on a place with no
   // owner_id (undefined === undefined).
@@ -229,8 +231,18 @@ export default function BusinessDetail() {
   }
 
   const width = Dimensions.get("window").width;
-  const bookLabel = biz.booking_type === "appointment" ? "Book Appointment"
-    : biz.booking_type === "instant" ? "Book Now" : "Reserve Table";
+  // Explore91 is for finding places, not booking them, so the bar at the
+  // bottom gets you there. Coordinates beat a name search when we have them.
+  const directionsUrl = biz.lat && biz.lng
+    ? `https://www.google.com/maps/dir/?api=1&destination=${biz.lat},${biz.lng}`
+    : mapsUrl(biz.name, biz.city);
+  const openDirections = async () => {
+    try {
+      await Linking.openURL(directionsUrl);
+    } catch {
+      show("Couldn't open maps.", "error");
+    }
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
@@ -315,8 +327,7 @@ export default function BusinessDetail() {
             </View>
           ) : null}
 
-          {/* ADD TO JOURNEY. This is what the site puts where a booking button
-              would be — "No booking. Just a note for later." */}
+          {/* ADD TO JOURNEY. A note for later, not a reservation. */}
           <View style={{ marginTop: spacing.xl }}>
             <Text style={styles.sectionKicker}>ADD TO JOURNEY</Text>
             <View style={styles.journeyRow}>
@@ -426,13 +437,6 @@ export default function BusinessDetail() {
                       <Text style={styles.menuName}>{s.name}</Text>
                       <Text style={styles.menuPrice}>{s.duration} · ₹{s.price.toLocaleString()}</Text>
                     </View>
-                    <Pressable
-                      testID={`svc-book-${i}`}
-                      onPress={() => router.push({ pathname: "/book/[id]", params: { id: biz.business_id, service: s.name } })}
-                      style={styles.svcBtn}
-                    >
-                      <Text style={styles.svcBtnText}>Book</Text>
-                    </Pressable>
                   </View>
                 ))}
               </View>
@@ -530,19 +534,19 @@ export default function BusinessDetail() {
         </View>
       </ScrollView>
 
-      {/* Sticky booking bar */}
-      <View style={[styles.bookBar, { paddingBottom: insets.bottom + spacing.sm }]}>
+      {/* Sticky directions bar */}
+      <View style={[styles.actionBar, { paddingBottom: insets.bottom + spacing.sm }]}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.bookPrice}>{biz.price_range} · {biz.category}</Text>
-          <Text style={styles.bookHint}>Instant confirmation · Earn 50 points</Text>
+          <Text style={styles.actionPrice}>{biz.price_range} · {biz.category}</Text>
+          <Text style={styles.actionHint} numberOfLines={1}>{biz.area || biz.address}</Text>
         </View>
         <Pressable
-          testID="book-now-button"
-          onPress={() => router.push(`/book/${biz.business_id}`)}
-          style={styles.bookBtn}
+          testID="directions-button"
+          onPress={openDirections}
+          style={styles.actionBtn}
         >
-          <Text style={styles.bookBtnText}>{bookLabel}</Text>
-          <Ionicons name="arrow-forward" size={18} color="#FFF" />
+          <Text style={styles.actionBtnText}>Get directions</Text>
+          <Ionicons name="navigate" size={18} color="#FFF" />
         </Pressable>
       </View>
     </View>
@@ -685,15 +689,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: spacing.md,
   },
-  svcBtn: {
-    paddingHorizontal: 16,
-    height: 36,
-    borderRadius: radius.pill,
-    backgroundColor: colors.brandPrimary,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  svcBtnText: { color: "#FFF", fontFamily: fonts.bodyBold, fontSize: tType.sm },
 
   reviewCount: { fontSize: tType.sm, color: colors.onSurfaceTertiary, fontFamily: fonts.bodySemi },
   composer: {
@@ -745,7 +740,7 @@ const styles = StyleSheet.create({
   reviewDate: { fontSize: 11, color: colors.onSurfaceTertiary },
   reviewText: { fontSize: tType.base, color: colors.onSurfaceSecondary, marginTop: spacing.sm, lineHeight: 20 },
 
-  bookBar: {
+  actionBar: {
     position: "absolute",
     left: 0,
     right: 0,
@@ -759,9 +754,9 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: colors.divider,
   },
-  bookPrice: { fontSize: tType.lg, fontFamily: fonts.bodyBold, color: colors.onSurface },
-  bookHint: { fontSize: tType.sm, color: colors.onSurfaceTertiary, marginTop: 2 },
-  bookBtn: {
+  actionPrice: { fontSize: tType.lg, fontFamily: fonts.bodyBold, color: colors.onSurface },
+  actionHint: { fontSize: tType.sm, color: colors.onSurfaceTertiary, marginTop: 2 },
+  actionBtn: {
     height: 52,
     borderRadius: radius.pill,
     paddingHorizontal: 20,
@@ -771,5 +766,5 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 8,
   },
-  bookBtnText: { color: "#FFF", fontSize: tType.lg, fontFamily: fonts.bodyBold },
+  actionBtnText: { color: "#FFF", fontSize: tType.lg, fontFamily: fonts.bodyBold },
 });

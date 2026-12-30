@@ -77,7 +77,7 @@ export function AdminSignIn() {
             Approve businesses.{"\n"}Curate reels.{"\n"}Grow the platform.
           </Text>
           <View style={styles.bulletCol}>
-            <Bullet text="Realtime GMV, bookings and platform-fee dashboard" />
+            <Bullet text="Live users, listings and reviews at a glance" />
             <Bullet text="Moderate reels, approve businesses & manage banners" />
             <Bullet text="Handle support tickets & fraud flags in one place" />
           </View>

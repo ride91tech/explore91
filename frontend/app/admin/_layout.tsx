@@ -24,7 +24,6 @@ const NAV = [
   { key: "categories", label: "Categories", icon: "pricetags-outline" as const, href: "/admin/categories" },
   { key: "cities", label: "Cities", icon: "location-outline" as const, href: "/admin/cities" },
   { key: "banners", label: "Banners", icon: "megaphone-outline" as const, href: "/admin/banners" },
-  { key: "reports", label: "Reports", icon: "stats-chart-outline" as const, href: "/admin/reports" },
   { key: "tickets", label: "Support", icon: "chatbubbles-outline" as const, href: "/admin/tickets" },
   { key: "flags", label: "Fraud flags", icon: "flag-outline" as const, href: "/admin/flags" },
   { key: "audit", label: "Audit log", icon: "receipt-outline" as const, href: "/admin/audit" },
