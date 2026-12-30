@@ -133,22 +133,6 @@ export type UserT = {
   roles?: string[];
 };
 
-export type Booking = {
-  booking_id: string;
-  business_id: string;
-  business_name: string;
-  business_image: string;
-  date: string;
-  time: string;
-  guests: number;
-  service_name?: string | null;
-  status: string;
-  notes?: string;
-  amount_inr: number;
-  amount_source: "service" | "estimate";
-  created_at: string;
-};
-
 export type CategoryT = { slug: string; name: string; icon: string };
 export type CityT = {
   slug: string;
@@ -189,7 +173,7 @@ export type JourneyT = {
   }[];
 };
 
-/** What sits where a booking button would. "interested" is the bucket list,
+/** Where a place sits in your journey. "interested" is the bucket list,
  *  "visited" also fills in the journey map. */
 export type InterestStatus = "interested" | "going" | "visited";
 

@@ -1,11 +1,9 @@
 /**
  * What a reel's call-to-action should be, given what it's a reel of.
  *
- * explore91.com varies this per reel rather than showing one button: a beach
- * offers "Get Directions", a restaurant "View Restaurant", a villa "Book
- * Stay". The current app showed "Book" on everything, which is wrong for a
- * product whose place pages say "No booking. Just a note for later." — only
- * stays and deals are bookable.
+ * This varies per reel rather than showing one button: a beach offers "Get
+ * Directions", a restaurant "View Restaurant", a villa "View Stay". None of
+ * them books anything: Explore91 is for finding places, not reserving them.
  *
  * Directions matter beyond the label: the site describes the journey map
  * filling in on its own as you open reels and get directions, so that action
@@ -17,7 +15,7 @@ export type ReelCtaKind = "directions" | "dine" | "stay" | "place";
 export type ReelCta = {
   kind: ReelCtaKind;
   label: string;
-  icon: "navigate" | "restaurant" | "calendar" | "arrow-forward";
+  icon: "navigate" | "restaurant" | "bed" | "arrow-forward";
 };
 
 /** Somewhere you go to be there — the reel is the destination. */
@@ -34,7 +32,7 @@ const DINE = new Set([
   "bars",
 ]);
 
-/** Somewhere you sleep — the one genuinely bookable kind. */
+/** Somewhere you sleep. */
 const STAY = new Set([
   "hotels",
   "resorts",
@@ -50,7 +48,7 @@ export function reelCta(category?: string | null): ReelCta {
     return { kind: "dine", label: "View Restaurant", icon: "restaurant" };
   }
   if (STAY.has(c)) {
-    return { kind: "stay", label: "Book Stay", icon: "calendar" };
+    return { kind: "stay", label: "View Stay", icon: "bed" };
   }
   return { kind: "place", label: "View Place", icon: "arrow-forward" };
 }

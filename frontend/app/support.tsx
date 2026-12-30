@@ -99,7 +99,7 @@ export default function Support() {
             testID="ticket-subject"
             value={subject}
             onChangeText={setSubject}
-            placeholder="Booking didn't go through"
+            placeholder="A place's details are wrong"
             placeholderTextColor={colors.onSurfaceTertiary}
             style={styles.input}
             maxLength={140}
